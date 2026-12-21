@@ -1,4 +1,4 @@
-// DKVideoFeedTable.xm — 视频表撑高与 HUD 钉位，首页和详情页共用几何判据。
+// DKVideoFeedTable.xm — 视频表撑高、底部约束钉位与 HUD 钉位，首页和详情页共用几何判据。
 
 #import "DKVideoFeedTable.h"
 #import "DKVideoFullscreen.h"
@@ -14,6 +14,9 @@ static const NSUInteger kDKFeedAncestorLimit = 8;
 // 撑高前的表高，供还原与 HUD 钉位共用。
 static char kDKFeedOriginalHeightKey;
 static char kDKPadFeedBottomReserveKey;
+// 底栏让位约束的原生常量；只改 frame 时，下一轮 Auto Layout 会把表高压回原高。
+static char kDKFeedBottomConstantKey;
+static BOOL gDKFeedPinningConstraint = NO;
 static NSHashTable<UITableView *> *gStretchedTables = nil;
 
 #pragma mark - 命中统计
@@ -128,6 +131,87 @@ CGRect DKVideoFeedTableAdjustFrame(UITableView *table, CGRect frame) {
         CGRectGetHeight(table.superview.bounds));
 }
 
+// 首页表底边钉在宿主底边并留出底栏高度。全屏后把这条约束改到与满高一致，避免滑动布局把表高写回。
+static NSLayoutConstraint *DKFeedBottomConstraint(UITableView *table) {
+    UIView *host = table.superview;
+    if (!host) return nil;
+
+    NSArray<NSArray<NSLayoutConstraint *> *> *groups = @[ host.constraints, table.constraints ];
+    for (NSArray<NSLayoutConstraint *> *constraints in groups) {
+        for (NSLayoutConstraint *constraint in constraints) {
+            if (!constraint.active
+                || constraint.firstAttribute != NSLayoutAttributeBottom
+                || constraint.secondAttribute != NSLayoutAttributeBottom) {
+                continue;
+            }
+            BOOL tableIsFirst = constraint.firstItem == table;
+            BOOL tableIsSecond = constraint.secondItem == table;
+            if (tableIsFirst == tableIsSecond) continue;
+
+            id other = tableIsFirst ? constraint.secondItem : constraint.firstItem;
+            if (other == host || other == host.safeAreaLayoutGuide) return constraint;
+        }
+    }
+    return nil;
+}
+
+// 表还是原生矮高度时，底部常量就是宿主刚写下的让位值。撑高之后再读会读到我们改过的值。
+static void DKFeedRememberNativeBottom(UITableView *table, CGFloat incomingHeight) {
+    if (!DKVideoFullscreenOn() || !table.superview) return;
+
+    CGFloat target = CGRectGetHeight(table.superview.bounds);
+    if (!isfinite(target) || !isfinite(incomingHeight)
+        || target <= 0.0
+        || incomingHeight >= target - kDKFeedTolerance
+        || incomingHeight < target * kDKFeedMinHeightRatio) {
+        return;
+    }
+
+    NSLayoutConstraint *constraint = DKFeedBottomConstraint(table);
+    if (!constraint) return;
+    objc_setAssociatedObject(table, &kDKFeedBottomConstantKey, @(constraint.constant),
+                             OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+
+static void DKFeedSyncBottomConstraint(UITableView *table, BOOL fullscreen) {
+    if (gDKFeedPinningConstraint || !table || !NSThread.isMainThread) return;
+
+    NSLayoutConstraint *constraint = DKFeedBottomConstraint(table);
+    if (!constraint) return;
+
+    NSNumber *native = objc_getAssociatedObject(table, &kDKFeedBottomConstantKey);
+    if (!fullscreen) {
+        if (native && fabs(constraint.constant - native.doubleValue) > 0.01) {
+            gDKFeedPinningConstraint = YES;
+            constraint.constant = native.doubleValue;
+            gDKFeedPinningConstraint = NO;
+        }
+        objc_setAssociatedObject(table, &kDKFeedBottomConstantKey, nil,
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        return;
+    }
+
+    NSNumber *original = DKVideoFeedTableOriginalHeight(table);
+    CGFloat target = CGRectGetHeight(table.superview.bounds);
+    if (!original || target <= original.doubleValue + kDKFeedTolerance) return;
+
+    if (CGRectGetHeight(table.frame) < target - kDKFeedTolerance) {
+        DKFeedRememberNativeBottom(table, CGRectGetHeight(table.frame));
+        native = objc_getAssociatedObject(table, &kDKFeedBottomConstantKey);
+    }
+    if (!native) return;
+
+    CGFloat delta = target - original.doubleValue;
+    CGFloat wanted = (constraint.firstItem == table)
+        ? native.doubleValue + delta
+        : native.doubleValue - delta;
+    if (fabs(constraint.constant - wanted) <= 0.01) return;
+
+    gDKFeedPinningConstraint = YES;
+    constraint.constant = wanted;
+    gDKFeedPinningConstraint = NO;
+}
+
 // 详情表建行前可能尚未入树，回退取控制器根视图高度并记录原高。
 BOOL DKVideoFeedTablePrepareForController(UIViewController *controller, UITableView *table) {
     if (!DKVideoFullscreenOn() || !NSThread.isMainThread || !table) return NO;
@@ -142,8 +226,12 @@ BOOL DKVideoFeedTablePrepareForController(UIViewController *controller, UITableV
     CGFloat target = table.superview
         ? CGRectGetHeight(table.superview.bounds) : CGRectGetHeight(root.bounds);
     CGRect adjusted = DKFeedTableAdjustFrameToHeight(table, table.frame, target);
-    if (CGRectIsNull(adjusted)) return NO;
+    if (CGRectIsNull(adjusted)) {
+        DKFeedSyncBottomConstraint(table, YES);
+        return NO;
+    }
     table.frame = adjusted;
+    DKFeedSyncBottomConstraint(table, YES);
     return YES;
 }
 
@@ -151,13 +239,28 @@ BOOL DKVideoFeedTablePrepareForController(UIViewController *controller, UITableV
 %hook AWEFeedDataSafeTableView
 
 - (void)setFrame:(CGRect)frame {
+    DKFeedRememberNativeBottom(self, CGRectGetHeight(frame));
     CGRect adjusted = DKVideoFeedTableAdjustFrame(self, frame);
     if (CGRectIsNull(adjusted)) {
         %orig;
-        return;
+    } else {
+        gHitTableSetFrame++;
+        %orig(adjusted);
     }
-    gHitTableSetFrame++;
-    %orig(adjusted);
+    if (DKVideoFullscreenOn()) DKFeedSyncBottomConstraint(self, YES);
+}
+
+- (void)setBounds:(CGRect)bounds {
+    DKFeedRememberNativeBottom(self, CGRectGetHeight(bounds));
+    CGRect probe = CGRectMake(CGRectGetMinX(self.frame), CGRectGetMinY(self.frame),
+                              CGRectGetWidth(bounds), CGRectGetHeight(bounds));
+    CGRect adjusted = DKVideoFeedTableAdjustFrame(self, probe);
+    if (!CGRectIsNull(adjusted)) {
+        bounds.size.height = CGRectGetHeight(adjusted);
+        gHitTableSetFrame++;
+    }
+    %orig(bounds);
+    if (DKVideoFullscreenOn()) DKFeedSyncBottomConstraint(self, YES);
 }
 
 %end
@@ -165,13 +268,28 @@ BOOL DKVideoFeedTablePrepareForController(UIViewController *controller, UITableV
 %hook AWEFeedTableView
 
 - (void)setFrame:(CGRect)frame {
+    DKFeedRememberNativeBottom(self, CGRectGetHeight(frame));
     CGRect adjusted = DKVideoFeedTableAdjustFrame(self, frame);
     if (CGRectIsNull(adjusted)) {
         %orig;
-        return;
+    } else {
+        gHitTableSetFrame++;
+        %orig(adjusted);
     }
-    gHitTableSetFrame++;
-    %orig(adjusted);
+    if (DKVideoFullscreenOn()) DKFeedSyncBottomConstraint(self, YES);
+}
+
+- (void)setBounds:(CGRect)bounds {
+    DKFeedRememberNativeBottom(self, CGRectGetHeight(bounds));
+    CGRect probe = CGRectMake(CGRectGetMinX(self.frame), CGRectGetMinY(self.frame),
+                              CGRectGetWidth(bounds), CGRectGetHeight(bounds));
+    CGRect adjusted = DKVideoFeedTableAdjustFrame(self, probe);
+    if (!CGRectIsNull(adjusted)) {
+        bounds.size.height = CGRectGetHeight(adjusted);
+        gHitTableSetFrame++;
+    }
+    %orig(bounds);
+    if (DKVideoFullscreenOn()) DKFeedSyncBottomConstraint(self, YES);
 }
 
 %end
@@ -182,11 +300,12 @@ static void DKSyncFeedTableLayout(UITableView *table, DKFeedTableLayoutStats *st
     if (!table) return;
 
     CGRect adjusted = DKVideoFeedTableAdjustFrame(table, table.frame);
-    if (CGRectIsNull(adjusted)) return;
-
-    table.frame = adjusted;
-    gHitTableLayout++;
-    stats->adjustments++;
+    if (!CGRectIsNull(adjusted)) {
+        table.frame = adjusted;
+        gHitTableLayout++;
+        stats->adjustments++;
+    }
+    DKFeedSyncBottomConstraint(table, DKVideoFullscreenOn());
 }
 
 %hook AWEFeedTableViewController
@@ -276,6 +395,7 @@ CGRect DKFeedHUDAdjustFrame(UIView *view, CGRect frame) {
 static void DKVideoFeedTableRestore(void) {
     for (UITableView *table in gStretchedTables.allObjects) {
         NSNumber *original = DKVideoFeedTableOriginalHeight(table);
+        DKFeedSyncBottomConstraint(table, NO);
         if (!original) continue;
 
         objc_setAssociatedObject(table, &kDKFeedOriginalHeightKey, nil,
