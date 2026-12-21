@@ -1,4 +1,4 @@
-// DKVideoPadFeedTable.xm — iPad 推荐页在计算整页行高前准备视频表，覆盖评论分栏与旋转引起的重建。
+// DKVideoPadFeedTable.xm — 推荐页在计算整页行高前准备视频表，覆盖滑动中的重建与 iPad 分栏旋转。
 
 #import "DouyinHeaders.h"
 #import "DKVideoFeedTable.h"
@@ -13,7 +13,7 @@ static NSUInteger gDKPadFeedHeightChanges;
 static const CGFloat kDKPadFeedHeightTolerance = 0.5;
 
 NSString *DKVideoPadFeedTableStats(void) {
-    return [NSString stringWithFormat:@"iPad 首页行高 Hook=%@ 跑=%lu 表准备=%lu 行高修正=%lu",
+    return [NSString stringWithFormat:@"首页行高 Hook=%@ 跑=%lu 表准备=%lu 行高修正=%lu",
         gDKPadFeedHeightInstalled ? @"已安装" : @"未启用",
         (unsigned long)gDKPadFeedHeightRuns, (unsigned long)gDKPadFeedPrepareChanges,
         (unsigned long)gDKPadFeedHeightChanges];
@@ -49,7 +49,6 @@ NSString *DKVideoPadFeedTableStats(void) {
 %end
 
 %ctor {
-    if (UIDevice.currentDevice.userInterfaceIdiom != UIUserInterfaceIdiomPad) return;
     Class controllerClass = NSClassFromString(@"AWEFeedTableViewController");
     if (!class_getInstanceMethod(controllerClass, @selector(cellHeight))) return;
     %init(DKVideoPadFeedTableHooks);

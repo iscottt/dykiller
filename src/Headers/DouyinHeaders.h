@@ -23,6 +23,7 @@
 @property (nonatomic, strong) UIView *containerView;
 - (NSString *)labelString;
 - (void)setLabelString:(NSString *)labelString;
+- (void)setImageNameString:(NSString *)imageNameString;
 @end
 
 // 41.5.0 右侧互动数格式化入口。类名是抖音原生拼写 Elementl，不是笔误。

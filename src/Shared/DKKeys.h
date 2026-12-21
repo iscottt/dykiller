@@ -117,17 +117,8 @@ static NSString *const DKKeyTabTitleProfile      = @"DYKillerTabBarTitle.homepag
 
 #pragma mark - 功能组：互动按钮
 
-// 图标单选：0 默认 / 1 第一款内置 / 2 第二款内置 / 3 自定义；图片项标识只用于文件与备份。
-static NSString *const DKKeyInteractionLikeStyle = @"DYKillerInteractionLikeStyle";
-static NSString *const DKKeyInteractionCommentStyle = @"DYKillerInteractionCommentStyle";
-static NSString *const DKKeyInteractionFavoriteStyle = @"DYKillerInteractionFavoriteStyle";
-static NSString *const DKKeyInteractionShareStyle = @"DYKillerInteractionShareStyle";
-static NSString *const DKKeyInteractionLikeBeforeIcon = @"DYKillerInteractionLikeBeforeIcon";
-static NSString *const DKKeyInteractionLikeAfterIcon = @"DYKillerInteractionLikeAfterIcon";
-static NSString *const DKKeyInteractionCommentIcon = @"DYKillerInteractionCommentIcon";
-static NSString *const DKKeyInteractionFavoriteBeforeIcon = @"DYKillerInteractionFavoriteBeforeIcon";
-static NSString *const DKKeyInteractionFavoriteAfterIcon = @"DYKillerInteractionFavoriteAfterIcon";
-static NSString *const DKKeyInteractionShareIcon = @"DYKillerInteractionShareIcon";
+// 互动按钮图标（单选，整数）：0 原生 / 1 Instagram 风格 / 2 X 风格。
+static NSString *const DKKeyInteractionIconStyle = @"DYKillerInteractionIconStyle";
 
 // 透明度：0–100，默认 100；缩放：常规 50–100，默认 100；
 // 显示方式：0 显示 / 1 隐藏（不显示、仍可点击）/ 2 移除（不显示、不可点击，所在行收拢）。

@@ -154,6 +154,7 @@ static NSArray<DKSettingsSection *> *DKBuildMain(void) {
     DKSettingsPage *enhance = DKPage(@"功能增强", @"ic_squaresplit_outlined_20", @[
         DKSection(@"视频", @[
             DKRow(DKKeyVideoFullscreen, @"ic_fullscreen_outlined_16"),
+            DKRow(DKKeyDetailHideBottomBar, @"ic_xmark_outlined_20"),
             DKRow(DKKeyInteractionCountKM, @"ic_text_outlined_20"),
             DKPage(@"发布时间与地区", @"ic_clock_outlined_20", @[
                 DKSection(@"显示内容", @[
@@ -203,6 +204,7 @@ static NSArray<DKSettingsSection *> *DKBuildMain(void) {
             DKRow(DKKeyAutoPlayLiveIdle, @"ic_livephoto_outlined_20"),
         ]),
         DKSection(@"评论区", @[
+            DKRow(DKKeyCommentReplyBottomBarMode, @"ic_comment_outlined_20"),
             DKRow(DKKeyCommentCopyWithoutName, @"ic_text_outlined_20"),
         ]),
     ]);
@@ -244,6 +246,9 @@ static NSArray<DKSettingsSection *> *DKBuildMain(void) {
                     DKRow(DKKeyTabTitleProfile, @"ic_text_outlined_20"),
                 ]),
             ]),
+        ]),
+        DKSection(@"互动按钮", @[
+            DKRow(DKKeyInteractionIconStyle, @"ic_heart_outlined_20"),
         ]),
     ]);
 
