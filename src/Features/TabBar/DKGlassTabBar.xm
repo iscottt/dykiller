@@ -4,7 +4,6 @@
 #import "DKGlassPadElements.h"
 #import "DKDoubleColumnFeed.h"
 #import "DKPlaybackOverlay.h"
-#import "DKAudioVisualizer.h"
 #import "DKPlusIcon.h"
 #import "DKTabBarAppearance.h"
 #import "DKTabBarBackdrop.h"
@@ -1162,7 +1161,6 @@ static void DKGlassTeardown(AWENormalModeTabBar *douyinBar, NSArray *buttons) {
     gInkHostColor = nil;
     gPlusIconInkStyle = UIUserInterfaceStyleUnspecified;
     // 玻璃底栏是可视化的落位基准，它一撤可视化必须跟着撤，否则会留下一层孤儿视图。
-    DKAudioVisualizerLayout(douyinBar);
     DKGlassPadElementsLayout(douyinBar, CGRectNull);
 }
 
@@ -1241,7 +1239,6 @@ static void DKGlassUpdate(AWENormalModeTabBar *douyinBar) API_AVAILABLE(ios(26.0
     DKGlassLayoutGlass(douyinBar, DKGlassReferenceCount(buttons));
     DKGlassSetDouyinContentVisible(douyinBar, buttons, NO);
     // 放在最后：可视化的环绕轮廓要用 DKGlassLayoutGlass 刚算完的胶囊与圆键几何。
-    DKAudioVisualizerLayout(douyinBar);
 }
 
 void DKGlassTabBarRefresh(void) {
@@ -1257,7 +1254,6 @@ static void DKGlassAnimatePlusKey(void) {
     [UIView animateWithDuration:0.4 delay:0.0 usingSpringWithDamping:0.86 initialSpringVelocity:0.0
                         options:UIViewAnimationOptionBeginFromCurrentState | UIViewAnimationOptionAllowUserInteraction
                      animations:^{ gPlusKey.alpha = gCollapsed ? 0.0 : 1.0; } completion:nil];
-    DKAudioVisualizerLayout(gDouyinBar);
 }
 
 // 系统没有公开手动收缩的方法，入口在 visual provider。系统改名时不收缩，底栏保持展开。

@@ -33,7 +33,7 @@ static NSArray<DKBackupEntry *> *DKCollect(NSMutableArray<NSString *> *excluded,
     for (NSString *key in DKSettingsRegisteredKeys()) {
         AWESettingItemModel *item = DKSettingsBuildItem(key);
         if (!item) continue;
-        if ([key isEqualToString:DKKeyDebugInspectorEnabled] || DKSettingsItemExcludedFromBackup(item)) {
+        if (DKSettingsItemExcludedFromBackup(item)) {
             [excluded addObject:key];
             continue;
         }

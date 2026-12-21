@@ -7,7 +7,6 @@
 #import "DKPublishRegion.h"
 #import "DouyinHeaders.h"
 #import "DKColorScheme.h"
-#import "DKInfoAppearance.h"
 #import "DKKeys.h"
 #import "DKUtils.h"
 #import <objc/message.h>
@@ -299,7 +298,6 @@ static void DKPublishInfoRefreshGeoname(NSString *geonameId) {
         AWEAwemeModel *model = DKPublishState(element).model;
         if ([DKModelString(model, @selector(cityCode)) isEqualToString:geonameId]) [element layoutElementView];
     }
-    DKInfoAppearanceRefresh();
 }
 
 void DKPublishInfoRefresh(void) {
@@ -307,9 +305,7 @@ void DKPublishInfoRefresh(void) {
         dispatch_async(dispatch_get_main_queue(), ^{ DKPublishInfoRefresh(); });
         return;
     }
-    // 先完成文字与原生显隐恢复，再重排左侧栈，使时间行的透明度 mask 与接管状态同步。
     for (AWEPlayInteractionTimestampElement *element in gDKPublishElements.allObjects) [element layoutElementView];
-    DKInfoAppearanceRefresh();
 }
 
 #pragma mark - 诊断

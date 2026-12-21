@@ -2,7 +2,6 @@
 
 #import "DouyinHeaders.h"
 #import "DKKeys.h"
-#import "DKProfileClean.h"
 #import "DKProfileSettingsEntry.h"
 #import "DKSettings.h"
 #import "DKUtils.h"
@@ -43,8 +42,7 @@ static DKProfileEntryPosition DKEntryPosition(void) {
 }
 
 BOOL DKProfileEntryInServiceArea(void) {
-    return DKPrefBool(DKKeyProfileSettingsEntry) && !DKPrefBool(DKKeyProfileRemoveServiceArea)
-        && DKEntryPosition() != DKProfileEntryPositionTopBar;
+    return DKPrefBool(DKKeyProfileSettingsEntry) && DKEntryPosition() != DKProfileEntryPositionTopBar;
 }
 
 BOOL DKProfileEntryInTopBar(void) {
@@ -212,8 +210,8 @@ void DKProfileSettingsEntryRefresh(void) {
 
 NSString *DKProfileSettingsEntryStatus(void) {
     NSMutableString *out = [NSMutableString string];
-    [out appendFormat:@"主页入口=%d 位置=%ld 名称=%@ 功能区移除=%d 已见原生功能区=%lu 最近一次让位：%@\n", DKPrefBool(DKKeyProfileSettingsEntry),
-        (long)DKEntryPosition(), DKProfileEntryTitle(), DKPrefBool(DKKeyProfileRemoveServiceArea), (unsigned long)gDKEntryHolders.allObjects.count,
+    [out appendFormat:@"主页入口=%d 位置=%ld 名称=%@ 已见原生功能区=%lu 最近一次让位：%@\n", DKPrefBool(DKKeyProfileSettingsEntry),
+        (long)DKEntryPosition(), DKProfileEntryTitle(), (unsigned long)gDKEntryHolders.allObjects.count,
         gDKEntryLastTrim ?: @"无"];
     for (AWEProfileEAVajraViewHolder *holder in gDKEntryHolders.allObjects) {
         NSMutableArray<NSString *> *titles = [NSMutableArray array];

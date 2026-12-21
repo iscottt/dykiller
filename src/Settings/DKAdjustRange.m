@@ -34,19 +34,6 @@ static void DKAdjustLoad(NSArray<NSString *> **outKeys, NSDictionary<NSString *,
     dispatch_once(&once, ^{
         NSMutableArray<NSString *> *list = [NSMutableArray array];
         NSMutableDictionary<NSString *, DKAdjustSpec *> *map = [NSMutableDictionary dictionary];
-        // 互动按钮
-        DKAdjustAdd(list, map, DKKeyInteractionScale, DKAdjustKindScale, 50, 100, 100);
-        DKAdjustAdd(list, map, DKKeyAvatarScale, DKAdjustKindScale, 50, 100, 100);
-        DKAdjustAdd(list, map, DKKeyMusicScale, DKAdjustKindScale, 50, 100, 100);
-        DKAdjustAdd(list, map, DKKeyInteractionOffset, DKAdjustKindOffset, 0, 100, 0);
-        // 昵称文案
-        DKAdjustAdd(list, map, DKKeyNicknameScale, DKAdjustKindScale, 25, 100, 100);
-        DKAdjustAdd(list, map, DKKeyDescriptionScale, DKAdjustKindScale, 25, 100, 100);
-        DKAdjustAdd(list, map, DKKeyInfoOffset, DKAdjustKindOffset, 0, 100, 0);
-        // 进度条与图片指示器
-        DKAdjustAdd(list, map, DKKeyProgressOffset, DKAdjustKindOffset, 0, 100, 0);
-        DKAdjustAdd(list, map, DKKeyRelatedBarOffset, DKAdjustKindOffset, 0, 100, 0);
-        DKAdjustAdd(list, map, DKKeyStoryIndicatorOffset, DKAdjustKindOffset, 0, 100, 0);
         // 顶栏液态玻璃
         DKAdjustAdd(list, map, DKKeyTopBarGlassHeight, DKAdjustKindScale, 70, 100, 100);
         DKAdjustAdd(list, map, DKKeyTopBarGlassLength, DKAdjustKindScale, 50, 100, 100);
@@ -54,9 +41,6 @@ static void DKAdjustLoad(NSArray<NSString *> **outKeys, NSDictionary<NSString *,
         DKAdjustAdd(list, map, DKKeyGlassTabBarCapsuleHeight, DKAdjustKindScale, 60, 100, 100);
         DKAdjustAdd(list, map, DKKeyGlassTabBarCapsuleLength, DKAdjustKindScale, 80, 100, 100);
         DKAdjustAdd(list, map, DKKeyGlassTabBarPlusSize, DKAdjustKindScale, 60, 100, 100);
-        // 倍速悬浮按钮
-        DKAdjustAdd(list, map, DKKeySpeedFloatScale, DKAdjustKindScale, 50, 150, 100);
-        DKAdjustAdd(list, map, DKKeySpeedFloatAlpha, DKAdjustKindAlpha, 10, 100, 100);
         keys = [list copy];
         specs = [map copy];
     });

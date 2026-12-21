@@ -2,8 +2,6 @@
 
 #import "DKSettingsLayout.h"
 #import "DKKeys.h"
-#import "DKCommentHeaderCatalog.h"
-#import "DKPlaybackCatalog.h"
 
 @implementation DKSettingsRow
 - (instancetype)initWithKey:(NSString *)key icon:(NSString *)icon {
@@ -88,260 +86,13 @@ static NSString *const kDKDisclaimer =
     @"项目作者及贡献者不对上述后果承担任何责任。下载或使用本项目即表示您已阅读并同意本声明。";
 
 static NSArray<DKSettingsSection *> *DKBuildMain(void) {
-    DKSettingsPage *interface = DKPage(@"界面精简", @"ic_eyeslash_outlined_20", @[
+    DKSettingsPage *topBar = DKPage(@"顶栏精简", @"ic_eyeslash_outlined_20", @[
         DKSection(@"首页顶栏", @[
             DKRow(DKKeyTopBarSideBarMode, @"ic_hamburgernut_outlined_20"),
             DKRow(DKKeyBlockSideBarSwipe, @"ic_switch_outlined"),
             DKRow(DKKeyTopBarSearchMode, @"ic_videosearch_outlined_20"),
             DKRow(DKKeyTopChannels, @"ic_doublearrowup_outlined_20"),
             DKRow(DKKeyTopBarAlpha, @"ic_eyeslash_outlined_20"),
-        ]),
-        DKSection(@"未读红点", @[
-            DKRow(DKKeyTabBarRemoveBadge, @"ic_bellslash_outlined"),
-            DKRow(DKKeyTopBarRemoveBadge, @"ic_bellslash_outlined"),
-            DKRow(DKKeySideBarRemoveBadge, @"ic_bellslash_outlined"),
-        ]),
-        DKSection(@"视频播放", @[
-            DKPage(@"播放页精简", @"ic_eyeslash_outlined_20", @[
-                DKSection(@"播放页元素", @[
-                    DKRow(DKKeyPlaybackFullscreenMode, @"ic_fullscreen_outlined_16"),
-                    DKRow(DKKeyPlaybackDanmakuMode, @"ic_comment_outlined_20"),
-                    DKRow(DKKeyDoubleColumnRemoveCopilot, @"ic_magic_outlined_20"),
-                    DKRow(DKKeyPlaybackRemoveTopicSticker, @"ic_tag_outlined_20"),
-                ]),
-                DKSection(@"作品详情页", @[
-                    DKRow(DKKeyDetailReturnMode, @"ic_arrowleft_outlined_20"),
-                    DKRow(DKKeyDetailSearchMode, @"ic_videosearch_outlined_20"),
-                    DKRow(DKKeyDetailHideBottomBar, @"ic_xmark_outlined_20"),
-                ]),
-                DKSection(@"昵称上方标签", @[
-                    DKRow(DKKeyPlaybackAnchorsPage, @"ic_tag_outlined_20"),
-                ]),
-                DKSection(@"文案上方", @[
-                    DKRow(DKKeyPlaybackOtherUserRecommendMode, @"ic_user_outlined_20"),
-                    DKRow(DKKeyPlaybackFriendRecommendMode, @"ic_user_outlined_20"),
-                    DKRow(DKKeyPlaybackFriendShareMode, @"ic_share_outlined"),
-                    DKRow(DKKeyPlaybackSelectedMode, @"ic_magic_outlined_20"),
-                    DKRow(DKKeyPlaybackStoreMode, @"ic_module_outlined_20"),
-                ]),
-                DKSection(@"昵称右侧", @[
-                    DKRow(DKKeyPlaybackChapterHighlightsMode, @"ic_text_outlined_20"),
-                    DKRow(DKKeyPlaybackCoCreatorMode, @"ic_personcircleclean_outlined_20"),
-                    DKRow(DKKeyPlaybackSlidesTagMode, @"ic_image_outlined_20"),
-                    DKRow(DKKeyPlaybackArticleTagMode, @"ic_text_outlined_20"),
-                ]),
-                DKSection(@"文案下方", @[
-                    DKRow(DKKeyPlaybackRiskNoticeMode, @"ic_text_outlined_20"),
-                    DKRow(DKKeyPlaybackMusicInfoMode, @"ic_quaver_outlined_20"),
-                    DKRow(DKKeyPlaybackQuickReplyMode, @"ic_msg_outlined_20"),
-                ]),
-                DKSection(@"底部相关栏目", @[
-                    DKRow(DKKeyPlaybackBottomBarsPage, @"ic_collection_outlined_20"),
-                ]),
-            ]),
-            DKPage(@"评论区精简", @"ic_comment_outlined_20", @[
-                DKSection(@"评论区顶部", @[
-                    DKRow(DKKeyCommentHeaderPage, @"ic_tag_outlined_20"),
-                ]),
-                DKSection(@"评论区元素", @[
-                    DKRow(DKKeyCommentReplyBottomBarMode, @"ic_comment_outlined_20"),
-                    DKRow(DKKeyRemoveCommentSurvey, @"ic_emoji_outlined_20"),
-                ]),
-                DKSection(@"评论区图片", @[
-                    DKRow(DKKeyCommentMediaCleanBottomBar, @"ic_image_outlined_20"),
-                ]),
-            ]),
-            DKRow(DKKeyShareMenu, @"ic_share_outlined"),
-        ]),
-        DKSection(@"长按菜单", @[
-            DKRow(DKKeyFeedMenuNoPanel, @"ic_eyeslash_outlined_20"),
-            DKRow(DKKeyFeedMenu, @"ic_video_outlined_20"),
-            DKRow(DKKeyCommentMenu, @"ic_comment_outlined_20"),
-        ]),
-        DKSection(@"朋友页", @[
-            DKPage(@"朋友页精简", @"ic_user_outlined_20", @[
-                DKSection(@"顶栏", @[
-                    DKRow(DKKeyFriendAvatarEntryMode, @"ic_userplus_outlined_20"),
-                    DKRow(DKKeyFriendDailyMode, @"ic_clock_outlined_20"),
-                    DKRow(DKKeyFriendButtonMode, @"ic_userswitch_outlined_20"),
-                ]),
-                DKSection(@"作品", @[
-                    DKRow(DKKeyFriendRelationTagMode, @"ic_tag_outlined_20"),
-                    DKRow(DKKeyFriendStoryTagMode, @"ic_tag_outlined_20"),
-                    DKRow(DKKeyFriendFollowTagMode, @"ic_tag_outlined_20"),
-                    DKRow(DKKeyFriendFastReplyMode, @"ic_msg_outlined_20"),
-                    DKRow(DKKeyFriendSendMessageMode, @"ic_airplane_outlined_20"),
-                ]),
-                DKSection(@"内容", @[
-                    DKRow(DKKeyFriendRemoveRecommendCard, @"ic_user_outlined_20"),
-                ]),
-            ]),
-        ]),
-        DKSection(@"消息页", @[
-            DKPage(@"消息页精简", @"ic_msg_outlined_20", @[
-                DKSection(@"顶栏", @[
-                    DKRow(DKKeyMessageSideBarMode, @"ic_hamburgernut_outlined_20"),
-                    DKRow(DKKeyMessageSlotMode, @"ic_bag_outlined_20"),
-                    DKRow(DKKeyMessageSearchMode, @"ic_videosearch_outlined_20"),
-                    DKRow(DKKeyMessagePlusMode, @"ic_pluscircle_outlined_20"),
-                ]),
-                DKSection(@"列表顶部", @[
-                    DKRow(DKKeyMessageDailyMode, @"ic_clock_outlined_20"),
-                    DKRow(DKKeyMessageFriendAvatarMode, @"ic_personcircleclean_outlined_20"),
-                    DKRow(DKKeyMessageInteractionMode, @"ic_msgheart_outlined_20"),
-                ]),
-                DKSection(@"聊天页", @[
-                    DKRow(DKKeyChatRemoveEmojiSuggestions, @"ic_emoji_outlined_20"),
-                    DKRow(DKKeyChatPlayEntryMode, @"ic_squaresplit_outlined_20"),
-                    DKRow(DKKeyChatRemovePlusPhotos, @"ic_removeimage_outlined_20"),
-                    DKRow(DKKeyChatRemoveBack, @"ic_arrowleft_outlined_20"),
-                    DKRow(DKKeyChatRemoveUnread, @"ic_msg_outlined_20"),
-                    DKRow(DKKeyChatRemoveOnline, @"ic_user_outlined_20"),
-                    DKRow(DKKeyChatRemoveCall, @"ic_phoneup_outlined"),
-                    DKRow(DKKeyChatRemoveMenu, @"ic_hamburgernut_outlined_20"),
-                    DKRow(DKKeyChatGroupZoneNoAutoExpand, @"ic_hamburgeruparrow_outlined_20"),
-                ]),
-            ]),
-        ]),
-        DKSection(@"个人主页", @[
-            DKPage(@"个人主页精简", @"ic_personcircleclean_outlined_20", @[
-                DKSection(@"顶栏", @[
-                    DKRow(DKKeyProfileAddFriendMode, @"ic_userplus_outlined_20"),
-                    DKRow(DKKeyProfileVisitorMode, @"ic_user_outlined_20"),
-                    DKRow(DKKeyProfileSearchMode, @"ic_videosearch_outlined_20"),
-                    DKRow(DKKeyProfileSideBarMode, @"ic_hamburgernut_outlined_20"),
-                ]),
-                DKSection(@"头像与昵称", @[
-                    DKRow(DKKeyProfileAvatarPlusMode, @"ic_pluscircle_outlined_20"),
-                    DKRow(DKKeyProfileSwitchAccountMode, @"ic_userswitch_outlined_20"),
-                    DKRow(DKKeyProfileCapsuleMode, @"ic_magic_outlined_20"),
-                ]),
-                DKSection(@"数据与按钮", @[
-                    DKRow(DKKeyProfileStatsMode, @"ic_module_outlined_20"),
-                    DKRow(DKKeyProfileEditMode, @"ic_pensketch_outlined_20"),
-                ]),
-                DKSection(@"功能区", @[
-                    DKRow(DKKeyProfileRemoveServiceArea, @"ic_squaresplit_outlined_20"),
-                ]),
-                DKSection(@"内容", @[
-                    DKRow(DKKeyProfileGuideBannerMode, @"ic_cameralogo_outlined_20"),
-                    DKRow(DKKeyProfileHideUGCGuide, @"ic_user_outlined_20"),
-                ]),
-                DKSection(@"分页", @[
-                    DKRow(DKKeyProfileRemovePostTab, @"ic_video_outlined_20"),
-                    DKRow(DKKeyProfileRemoveDailyTab, @"ic_clock_outlined_20"),
-                    DKRow(DKKeyProfileRemoveFavoriteTab, @"ic_star_outlined_20"),
-                    DKRow(DKKeyProfileRemoveLikeTab, @"ic_msgheart_outlined_20"),
-                    DKRow(DKKeyProfileRemoveFootprintTab, @"ic_location_outlined_20"),
-                ]),
-            ]),
-        ]),
-        DKSection(@"搜索页", @[
-            DKPage(@"搜索页精简", @"ic_videosearch_outlined_20", @[
-                DKSection(@"搜索历史", @[
-                    DKRow(DKKeySearchRemoveHistory, @"ic_eyeslash_outlined_20"),
-                ]),
-                DKSection(@"推荐与榜单", @[
-                    DKRow(DKKeySearchRemoveGuess, @"ic_eyeslash_outlined_20"),
-                    DKRow(DKKeySearchRemoveAllRanks, @"ic_eyeslash_outlined_20"),
-                    DKRow(DKKeySearchRemoveRankFooter, @"ic_eyeslash_outlined_20"),
-                ]),
-                DKSection(@"输入入口", @[
-                    DKRow(DKKeySearchRemoveVoice, @"ic_eyeslash_outlined_20"),
-                    DKRow(DKKeySearchCameraMode, @"ic_cameralogo_outlined_20"),
-                ]),
-            ]),
-        ]),
-    ]);
-
-    DKSettingsPage *appearance = DKPage(@"外观定制", @"ic_magic_outlined_20", @[
-        DKSection(@"底栏图标", @[
-            DKRow(DKKeyBottomBar, @"ic_module_outlined_20"),
-            DKRow(DKKeyTabBarStyle, @"ic_module_outlined_20"),
-            DKRow(DKKeyPlusStyle, @"ic_cameralogo_outlined_20"),
-            DKRow(DKKeyPlusIcon, @"ic_pensketch_outlined_20"),
-            DKPage(@"修改底栏文字", @"ic_text_outlined_20", @[
-                DKSectionWithFooter(@"底栏文字", @"留空为抖音默认文字，最多 6 个汉字。", @[
-                    DKRow(DKKeyTabTitleHome, @"ic_text_outlined_20"),
-                    DKRow(DKKeyTabTitleFriends, @"ic_text_outlined_20"),
-                    DKRow(DKKeyTabTitleMall, @"ic_text_outlined_20"),
-                    DKRow(DKKeyTabTitleNotification, @"ic_text_outlined_20"),
-                    DKRow(DKKeyTabTitleProfile, @"ic_text_outlined_20"),
-                ]),
-            ]),
-        ]),
-        DKSection(@"视频播放", @[
-            DKNotedPage(@"弹幕改色", @"ic_comment_outlined_20", nil,
-                        @"调整视频滚动弹幕的文字颜色，保留原有内容、速度与显示开关。置灰的设置会保留存值，切回对应模式后继续使用。", @[
-                DKSection(@"总开关", @[
-                    DKRow(DKKeyDanmakuColorEnabled, @"ic_comment_outlined_20"),
-                ]),
-                DKSection(@"颜色模式", @[
-                    DKRow(DKKeyDanmakuColorMode, @"ic_magic_outlined_20"),
-                ]),
-                DKSection(@"固定颜色", @[
-                    DKRow(DKKeyDanmakuFixedColor, @"ic_pensketch_outlined_20"),
-                    DKRow(DKKeyDanmakuHexColor, @"ic_text_outlined_20"),
-                ]),
-                DKSectionWithFooter(@"自定义渐变", @"关闭总开关时恢复抖音原生样式；开启后六种颜色模式互斥生效。随机颜色按每条弹幕生成，不按帧闪烁。固定色的两个入口共用一个值。透明度完全继承抖音，面板只读显示。", @[
-                    DKRow(DKKeyDanmakuGradientColors, @"ic_pluscircle_outlined_20"),
-                ]),
-            ]),
-            DKPage(@"互动按钮", @"ic_squaresplit_outlined_20", @[
-                DKSection(@"透明度", @[
-                    DKRow(DKKeyInteractionIconAlpha, @"ic_module_outlined_20"),
-                    DKRow(DKKeyInteractionLabelAlpha, @"ic_text_outlined_20"),
-                    DKRow(DKKeyAvatarAlpha, @"ic_user_outlined_20"),
-                    DKRow(DKKeyMusicAlpha, @"ic_quaver_outlined_20"),
-                ]),
-                DKSection(@"缩放", @[
-                    DKRow(DKKeyInteractionScale, @"ic_module_outlined_20"),
-                    DKRow(DKKeyAvatarScale, @"ic_user_outlined_20"),
-                    DKRow(DKKeyMusicScale, @"ic_quaver_outlined_20"),
-                ]),
-                DKSection(@"位置", @[
-                    DKRow(DKKeyInteractionOffset, @"ic_doublearrowup_outlined_20"),
-                ]),
-                DKSection(@"显示方式", @[
-                    DKRow(DKKeyInteractionDisplay, @"ic_module_outlined_20"),
-                    DKRow(DKKeyAvatarDisplay, @"ic_user_outlined_20"),
-                    DKRow(DKKeyAvatarRingDisplay, @"ic_personcircleclean_outlined_20"),
-                    DKRow(DKKeyMusicDisplay, @"ic_quaver_outlined_20"),
-                    DKRow(DKKeyFollowButtonDisplay, @"ic_userplus_outlined_20"),
-                ]),
-            ]),
-            DKPage(@"互动按钮更换图标", @"ic_module_outlined_20", @[
-                DKSectionWithFooter(@"图标", @"每个按钮可选：默认（抖音原样）/ 内置图标 / 自定义。首次选「自定义」时先选图。", @[
-                    DKRow(DKKeyInteractionLikeStyle, @"ic_module_outlined_20"),
-                    DKRow(DKKeyInteractionCommentStyle, @"ic_comment_outlined_20"),
-                    DKRow(DKKeyInteractionFavoriteStyle, @"ic_module_outlined_20"),
-                    DKRow(DKKeyInteractionShareStyle, @"ic_module_outlined_20"),
-                ]),
-                DKSectionWithFooter(@"自定义图片", @"支持 PNG 与 SVG。PNG 建议 108×108 像素、透明底；SVG 按画布等比显示。点赞、收藏的两种状态分别设置，未设置的状态保持抖音原样。", @[
-                    DKRow(DKKeyInteractionLikeBeforeIcon, @"ic_module_outlined_20"),
-                    DKRow(DKKeyInteractionLikeAfterIcon, @"ic_module_outlined_20"),
-                    DKRow(DKKeyInteractionCommentIcon, @"ic_comment_outlined_20"),
-                    DKRow(DKKeyInteractionFavoriteBeforeIcon, @"ic_module_outlined_20"),
-                    DKRow(DKKeyInteractionFavoriteAfterIcon, @"ic_module_outlined_20"),
-                    DKRow(DKKeyInteractionShareIcon, @"ic_module_outlined_20"),
-                ]),
-            ]),
-            DKPage(@"昵称文案", @"ic_text_outlined_20", @[
-                DKSection(@"透明度", @[
-                    DKRow(DKKeyNicknameAlpha, @"ic_user_outlined_20"),
-                    DKRow(DKKeyDescriptionAlpha, @"ic_text_outlined_20"),
-                ]),
-                DKSection(@"缩放", @[
-                    DKRow(DKKeyNicknameScale, @"ic_user_outlined_20"),
-                    DKRow(DKKeyDescriptionScale, @"ic_text_outlined_20"),
-                ]),
-                DKSection(@"位置", @[
-                    DKRow(DKKeyInfoOffset, @"ic_doublearrowup_outlined_20"),
-                ]),
-            ]),
-            DKRow(DKKeyProgressOffset, @"ic_doublearrowup_outlined_20"),
-            DKRow(DKKeyStoryIndicatorOffset, @"ic_doublearrowup_outlined_20"),
-            DKRow(DKKeyRelatedBarOffset, @"ic_doublearrowup_outlined_20"),
         ]),
     ]);
 
@@ -362,10 +113,6 @@ static NSArray<DKSettingsSection *> *DKBuildMain(void) {
             DKRow(DKKeyGlassTabBarCollapse, @"ic_squaresplit_outlined_20"),
             DKRow(DKKeyGlassTabBarCollapseHideDot, @"ic_bellslash_outlined"),
             DKRow(DKKeyGlassTabBarPadPosition, @"ic_squaresplit_outlined_20"),
-        ]),
-        DKSection(@"音频可视化", @[
-            DKRow(DKKeyAudioVizPosition, @"ic_playbackquaver_outlined"),
-            DKRow(DKKeyAudioVizStyle, @"ic_squaretriangle_outlined_20"),
         ]),
         DKSection(@"评论区", @[
             DKRow(DKKeyCommentGlass, @"ic_comment_outlined_20"),
@@ -407,10 +154,6 @@ static NSArray<DKSettingsSection *> *DKBuildMain(void) {
     DKSettingsPage *enhance = DKPage(@"功能增强", @"ic_squaresplit_outlined_20", @[
         DKSection(@"视频", @[
             DKRow(DKKeyVideoFullscreen, @"ic_fullscreen_outlined_16"),
-            DKRow(DKKeyProgressAlwaysVisible, @"ic_playertime_outlined_20"),
-            DKRow(DKKeyProgressPlayedOnly, @"ic_playerarrow_outlined"),
-            DKRow(DKKeyProgressTimeStyle, @"ic_clock_outlined_20"),
-            DKRow(DKKeyBlockFeedNowPlaying, @"ic_playbackquaver_outlined"),
             DKPage(@"发布时间与地区", @"ic_clock_outlined_20", @[
                 DKSection(@"显示内容", @[
                     DKRow(DKKeyPublishTimeEnabled, @"ic_clock_outlined_20"),
@@ -457,26 +200,6 @@ static NSArray<DKSettingsSection *> *DKBuildMain(void) {
         DKSection(@"播放", @[
             DKRow(DKKeyAutoPlay, @"ic_circlearrowpathplay_outlined_20"),
             DKRow(DKKeyAutoPlayLiveIdle, @"ic_livephoto_outlined_20"),
-            DKRow(DKKeySpeedForce, @"ic_speed_outlined_20"),
-            DKPage(@"倍速悬浮按钮", @"ic_xspeed_outlined", @[
-                DKSection(@"悬浮按钮", @[
-                    DKRow(DKKeySpeedFloat, @"ic_speedarrow_outlined"),
-                    DKRow(DKKeySpeedFloatForce, @"ic_speed_outlined_20"),
-                ]),
-                DKSection(@"倍速档位", @[
-                    DKRow(DKKeySpeedFloatList, @"ic_pluscircle_outlined_20"),
-                ]),
-                DKSection(@"外观", @[
-                    DKRow(DKKeySpeedFloatIcon, @"ic_image_outlined_20"),
-                    DKRow(DKKeySpeedFloatScale, @"ic_zoomout_outlined_20"),
-                    DKRow(DKKeySpeedFloatAlpha, @"ic_eyeslash_outlined_20"),
-                ]),
-            ]),
-        ]),
-        DKSection(@"手势", @[
-            DKRow(DKKeyDoubleTapOpenComment, @"ic_comment_outlined_20"),
-            DKRow(DKKeyLongPressCopyNickname, @"ic_user_outlined_20"),
-            DKRow(DKKeyLongPressCopyDescription, @"ic_text_outlined_20"),
         ]),
         DKSection(@"评论区", @[
             DKRow(DKKeyCommentCopyWithoutName, @"ic_text_outlined_20"),
@@ -505,27 +228,21 @@ static NSArray<DKSettingsSection *> *DKBuildMain(void) {
         ]),
     ]);
 
-    DKSettingsPage *filter = DKPage(@"内容过滤", @"ic_funnel_outlined_20", @[
-        DKSection(@"首页推荐", @[
-            DKRow(DKKeyFilterLowLikes, @"ic_thumbsdown_outlined_20"),
-            DKRow(DKKeyMinimumLikes, @"ic_thumbsup_outlined_20"),
-            DKRow(DKKeyRemoveRecommendedLive, @"ic_tv_outlined_20"),
-            DKRow(DKKeyFilterRecommendedMusic, @"ic_quaver_outlined_20"),
-            DKRow(DKKeyFilterRecommendedArticle, @"ic_text_outlined_20"),
-            DKRow(DKKeyFilterRecommendedMerchantNote, @"ic_location_outlined_20"),
-        ]),
-        DKSection(@"特殊卡片", @[
-            DKRow(DKKeyFilterRecommendedSpecialCard, @"ic_squaresplit_outlined_20"),
-            DKRow(DKKeyFilterRecommendedHotspot, @"ic_fire_outlined_20"),
-            DKRow(DKKeyFilterRecommendedCreation, @"ic_cameralogo_outlined_20"),
-            DKRow(DKKeyFilterRecommendedEcommerce, @"ic_bag_outlined_20"),
-            DKRow(DKKeyFilterRecommendedGame, @"ic_squaretriangle_outlined_20"),
-            DKRow(DKKeyFilterRecommendedSocial, @"ic_userplus_outlined_20"),
-            DKRow(DKKeyFilterRecommendedInterest, @"ic_star_outlined_20"),
-            DKRow(DKKeyFilterRecommendedMicroApp, @"ic_module_outlined_20"),
-        ]),
-        DKSection(@"广告", @[
-            DKRow(DKKeyFilterAds, @"ic_ad_outlined_20"),
+    DKSettingsPage *appearance = DKPage(@"外观定制", @"ic_magic_outlined_20", @[
+        DKSection(@"底栏图标", @[
+            DKRow(DKKeyBottomBar, @"ic_module_outlined_20"),
+            DKRow(DKKeyTabBarStyle, @"ic_module_outlined_20"),
+            DKRow(DKKeyPlusStyle, @"ic_cameralogo_outlined_20"),
+            DKRow(DKKeyPlusIcon, @"ic_pensketch_outlined_20"),
+            DKPage(@"修改底栏文字", @"ic_text_outlined_20", @[
+                DKSectionWithFooter(@"底栏文字", @"留空为抖音默认文字，最多 6 个汉字。", @[
+                    DKRow(DKKeyTabTitleHome, @"ic_text_outlined_20"),
+                    DKRow(DKKeyTabTitleFriends, @"ic_text_outlined_20"),
+                    DKRow(DKKeyTabTitleMall, @"ic_text_outlined_20"),
+                    DKRow(DKKeyTabTitleNotification, @"ic_text_outlined_20"),
+                    DKRow(DKKeyTabTitleProfile, @"ic_text_outlined_20"),
+                ]),
+            ]),
         ]),
     ]);
 
@@ -534,9 +251,6 @@ static NSArray<DKSettingsSection *> *DKBuildMain(void) {
             DKRow(DKKeyProfileSettingsEntry, @"ic_gearsimplify_outlined_20"),
             DKRow(DKKeyProfileSettingsEntryPosition, @"ic_location_outlined_20"),
             DKRow(DKKeyProfileSettingsEntryName, @"ic_text_outlined_20"),
-        ]),
-        DKSection(@"调试", @[
-            DKRow(DKKeyDebugInspectorEnabled, @"ic_videosearch_outlined_20"),
         ]),
         DKSection(@"高级", @[
             DKRow(DKKeyAdjustRangeExtended, @"ic_fullscreen_outlined_16"),
@@ -550,7 +264,7 @@ static NSArray<DKSettingsSection *> *DKBuildMain(void) {
             DKRow(DKKeyBackupRestore, @"ic_circlearrowin_outlined_20"),
             DKRow(DKKeyBackupUndo, @"ic_arrowcircleleft_outlined_16"),
         ]),
-        DKSectionWithFooter(@"重置", @"所有设置回到默认，自定义图标一起清除；重置前会自动快照，可以撤销。", @[
+        DKSectionWithFooter(@"重置", @"所有设置回到默认；重置前会自动快照，可以撤销。", @[
             DKRow(DKKeyBackupReset, @"ic_trash_outlined_20"),
         ]),
     ]);
@@ -560,7 +274,7 @@ static NSArray<DKSettingsSection *> *DKBuildMain(void) {
                                                              action:DKSettingsLinkAuthor];
 
     return @[
-        DKSection(@"功能", @[ interface, appearance, glass, enhance, media, filter ]),
+        DKSection(@"功能", @[ topBar, glass, appearance, enhance, media ]),
         [[DKSettingsSection alloc] initWithHeader:@"DYKiller" footer:kDKDisclaimer
                                              rows:@[ tools, backup, author ]],
     ];
@@ -649,33 +363,21 @@ NSArray<NSString *> *DKSettingsLayoutRequires(NSString *key) {
         requires = @{
             DKKeyTopBarGlassHeight:      @[ DKKeyTopBarGlass ],
             DKKeyTopBarGlassLength:      @[ DKKeyTopBarGlass ],
-            DKKeyAudioVizPosition:       @[ DKKeyGlassTabBar ],
             DKKeyGlassTabBarPadPosition: @[ DKKeyGlassTabBar ],
             DKKeyGlassTabBarCapsuleHeight: @[ DKKeyGlassTabBar ],
             DKKeyGlassTabBarCapsuleLength: @[ DKKeyGlassTabBar ],
             DKKeyGlassTabBarPlusSize:    @[ DKKeyGlassTabBar ],
             DKKeyGlassTabBarCollapse:    @[ DKKeyGlassTabBar ],
             DKKeyGlassTabBarCollapseHideDot: @[ DKKeyGlassTabBarCollapse ],
-            DKKeyAudioVizStyle:          @[ DKKeyAudioVizPosition ],
             DKKeyInnerNotiCorner:        @[ DKKeyInnerNotiGlass ],
             DKKeyChatTopCustomPage:      @[ DKKeyChatInputGlass ],
             DKKeyChatTopBlur:            @[ DKKeyChatInputGlass ],
             DKKeyChatTopCenter:          @[ DKKeyChatInputGlass ],
             DKKeyChatTopStreakPosition:  @[ DKKeyChatTopCenter ],
             DKKeyChatTopOnlinePosition:  @[ DKKeyChatTopCenter ],
-            DKKeyMinimumLikes:           @[ DKKeyFilterLowLikes ],
             DKKeyProfileSettingsEntryPosition: @[ DKKeyProfileSettingsEntry ],
             DKKeyProfileSettingsEntryName: @[ DKKeyProfileSettingsEntry ],
-            DKKeyDanmakuColorMode: @[ DKKeyDanmakuColorEnabled ],
-            DKKeyDanmakuFixedColor: @[ DKKeyDanmakuColorEnabled ],
-            DKKeyDanmakuHexColor: @[ DKKeyDanmakuColorEnabled ],
-            DKKeyDanmakuGradientColors: @[ DKKeyDanmakuColorEnabled ],
             DKKeyAutoPlayLiveIdle: @[ DKKeyAutoPlay ],
-            DKKeySpeedFloatForce: @[ DKKeySpeedFloat ],
-            DKKeySpeedFloatList: @[ DKKeySpeedFloat ],
-            DKKeySpeedFloatIcon: @[ DKKeySpeedFloat ],
-            DKKeySpeedFloatScale: @[ DKKeySpeedFloat ],
-            DKKeySpeedFloatAlpha: @[ DKKeySpeedFloat ],
             DKKeyPublishTimeColorMode: @[ DKKeyPublishTimeColorEnabled ],
             DKKeyPublishTimeFixedColor: @[ DKKeyPublishTimeColorEnabled ],
             DKKeyPublishTimeHexColor: @[ DKKeyPublishTimeColorEnabled ],
@@ -713,20 +415,6 @@ static DKSettingsBlocker *DKBlockNotEqual(NSString *key, NSInteger value, NSStri
     return [[DKSettingsBlocker alloc] initWithKey:key match:DKSettingsBlockerWhenNotEqual value:value reason:reason];
 }
 
-// 总开关：开启时子项锁定并按 shown 显示（子项的生效值由功能按总开关计算）。
-static DKSettingsBlocker *DKBlockOnShowing(NSString *key, NSInteger shown, NSString *reason) {
-    return [[DKSettingsBlocker alloc] initWithKey:key match:DKSettingsBlockerWhenOn value:0
-                                           reason:reason shownValue:@(shown)];
-}
-
-static void DKAddMasterBlockers(NSMutableDictionary *table, NSString *master, NSArray<NSString *> *children,
-                                NSInteger shown, NSString *reason) {
-    for (NSString *child in children) {
-        NSArray *existing = table[child] ?: @[];
-        table[child] = [existing arrayByAddingObject:DKBlockOnShowing(master, shown, reason)];
-    }
-}
-
 // 底栏文字：「单图标」不显示文字；该项被「移除底栏项目」移除时也无处显示。
 static NSArray<DKSettingsBlocker *> *DKTitleBlockers(NSString *removalKey) {
     NSMutableArray<DKSettingsBlocker *> *list = [NSMutableArray arrayWithObject:
@@ -736,33 +424,17 @@ static NSArray<DKSettingsBlocker *> *DKTitleBlockers(NSString *removalKey) {
 }
 
 NSArray<DKSettingsBlocker *> *DKSettingsLayoutBlockers(NSString *key) {
-    if ([DKCommentHeaderCatalogOf(DKCommentHeaderCatalogTopTags) ownsModeKey:key]) {
-        return @[ DKBlockOnShowing(DKKeyCommentRemoveAllTopTags, 2, @"已由「移除全部顶部标签」统一移除") ];
-    }
-    if ([DKCommentHeaderCatalogOf(DKCommentHeaderCatalogTabs) ownsModeKey:key]) {
-        return @[ DKBlockOnShowing(DKKeyCommentRemoveAllTabs, 2, @"已由「移除全部分页」统一移除") ];
-    }
-    NSString *master = [DKPlaybackCatalogOf(DKPlaybackCatalogAnchors) ownsModeKey:key] ? DKKeyPlaybackAllAnchorsMode
-        : [DKPlaybackCatalogOf(DKPlaybackCatalogBottomBars) ownsModeKey:key] ? DKKeyPlaybackAllBottomBarsMode : nil;
-    if (master) {
-        NSString *title = [master isEqualToString:DKKeyPlaybackAllAnchorsMode] ? @"全部昵称上方标签" : @"全部底栏相关";
-        return @[
-            [[DKSettingsBlocker alloc] initWithKey:master match:DKSettingsBlockerWhenEqual value:1
-                reason:[NSString stringWithFormat:@"已由「%@」统一隐藏", title] shownValue:@1],
-            [[DKSettingsBlocker alloc] initWithKey:master match:DKSettingsBlockerWhenEqual value:2
-                reason:[NSString stringWithFormat:@"已由「%@」统一移除", title] shownValue:@2],
-        ];
-    }
-
     static NSDictionary<NSString *, NSArray<DKSettingsBlocker *> *> *blockers;
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         NSString *removedPlus = @"拍摄按钮已在「移除底栏项目」中移除";
-        NSMutableDictionary *table = [NSMutableDictionary dictionary];
-        [table addEntriesFromDictionary:@{
-            DKKeySearchRemoveRankFooter: @[ DKBlockOn(DKKeySearchRemoveAllRanks, @"已移除全部榜单") ],
-            DKKeyPlaybackBottomBarTransparent: @[ DKBlockNotEqual(DKKeyPlaybackAllBottomBarsMode, 0, @"已由「全部底栏相关」统一隐藏或移除") ],
-            DKKeyFeedMenu: @[ DKBlockOn(DKKeyFeedMenuNoPanel, @"已开启「长按不弹出长按面板」") ],
+        blockers = @{
+            DKKeyPublishTimeFixedColor: @[ DKBlockNotEqual(DKKeyPublishTimeColorMode, 0, @"当前颜色模式不是「固定颜色」") ],
+            DKKeyPublishTimeHexColor: @[ DKBlockNotEqual(DKKeyPublishTimeColorMode, 0, @"当前颜色模式不是「固定颜色」") ],
+            DKKeyPublishTimeGradientColors: @[ DKBlockNotEqual(DKKeyPublishTimeColorMode, 4, @"当前颜色模式不是「自定义渐变」") ],
+            DKKeyPublishLocationFixedColor: @[ DKBlockNotEqual(DKKeyPublishLocationColorMode, 0, @"当前颜色模式不是「固定颜色」") ],
+            DKKeyPublishLocationHexColor: @[ DKBlockNotEqual(DKKeyPublishLocationColorMode, 0, @"当前颜色模式不是「固定颜色」") ],
+            DKKeyPublishLocationGradientColors: @[ DKBlockNotEqual(DKKeyPublishLocationColorMode, 4, @"当前颜色模式不是「自定义渐变」") ],
             DKKeyPlusStyle: @[ DKBlockOn(DKKeyHidePlusButton, removedPlus) ],
             DKKeyPlusIcon: @[ DKBlockNotEqual(DKKeyPlusStyle, 3, @"需先在「拍摄按钮」中选择「自定义图片」"),
                               DKBlockOn(DKKeyHidePlusButton, removedPlus) ],
@@ -772,25 +444,7 @@ NSArray<DKSettingsBlocker *> *DKSettingsLayoutBlockers(NSString *key) {
             DKKeyTabTitleMall: DKTitleBlockers([DKKeyBottomBarHidePrefix stringByAppendingString:@"homepage_mall"]),
             DKKeyTabTitleNotification: DKTitleBlockers([DKKeyBottomBarHidePrefix stringByAppendingString:@"homepage_notification"]),
             DKKeyTabTitleProfile: DKTitleBlockers([DKKeyBottomBarHidePrefix stringByAppendingString:@"homepage_profile"]),
-            DKKeyAvatarRingDisplay: @[ DKBlockEqual(DKKeyAvatarDisplay, 2, @"头像已移除") ],
-            DKKeyChatTopOnlinePosition: @[ DKBlockOn(DKKeyChatRemoveOnline, @"在线状态已在「消息页精简」中移除") ],
-            DKKeyChatGroupZoneNoAutoExpand: @[ DKBlockOn(DKKeyChatRemoveMenu, @"群功能栏已在「移除菜单按钮」中移除") ],
-            DKKeyDanmakuFixedColor: @[ DKBlockNotEqual(DKKeyDanmakuColorMode, 0, @"当前颜色模式不是「固定颜色」") ],
-            DKKeyDanmakuHexColor: @[ DKBlockNotEqual(DKKeyDanmakuColorMode, 0, @"当前颜色模式不是「固定颜色」") ],
-            DKKeyDanmakuGradientColors: @[ DKBlockNotEqual(DKKeyDanmakuColorMode, 4, @"当前颜色模式不是「自定义渐变」") ],
-            DKKeyPublishTimeFixedColor: @[ DKBlockNotEqual(DKKeyPublishTimeColorMode, 0, @"当前颜色模式不是「固定颜色」") ],
-            DKKeyPublishTimeHexColor: @[ DKBlockNotEqual(DKKeyPublishTimeColorMode, 0, @"当前颜色模式不是「固定颜色」") ],
-            DKKeyPublishTimeGradientColors: @[ DKBlockNotEqual(DKKeyPublishTimeColorMode, 4, @"当前颜色模式不是「自定义渐变」") ],
-            DKKeyPublishLocationFixedColor: @[ DKBlockNotEqual(DKKeyPublishLocationColorMode, 0, @"当前颜色模式不是「固定颜色」") ],
-            DKKeyPublishLocationHexColor: @[ DKBlockNotEqual(DKKeyPublishLocationColorMode, 0, @"当前颜色模式不是「固定颜色」") ],
-            DKKeyPublishLocationGradientColors: @[ DKBlockNotEqual(DKKeyPublishLocationColorMode, 4, @"当前颜色模式不是「自定义渐变」") ],
-        }];
-        DKAddMasterBlockers(table, DKKeyFilterRecommendedSpecialCard, @[
-            DKKeyFilterRecommendedHotspot, DKKeyFilterRecommendedCreation, DKKeyFilterRecommendedEcommerce,
-            DKKeyFilterRecommendedGame, DKKeyFilterRecommendedSocial, DKKeyFilterRecommendedInterest,
-            DKKeyFilterRecommendedMicroApp,
-        ], 1, @"已由「推荐过滤特殊卡片」统一开启");
-        blockers = [table copy];
+        };
     });
     return (key ? blockers[key] : nil) ?: @[];
 }

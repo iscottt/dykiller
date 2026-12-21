@@ -15,9 +15,6 @@ void DKDoubleColumnImmersionSetNeedsUpdate(void);
 /// 各双列列表的铺满判据与几何，一段多行文字，供探针输出。
 NSString *DKDoubleColumnImmersionStatus(void);
 
-/// AI 按钮的移除开关与各控制器的状态，一段多行文字，供探针输出。
-NSString *DKDoubleColumnCopilotStatus(void);
-
 #ifdef __cplusplus
 }
 #endif

@@ -28,10 +28,6 @@ CGFloat DKPrefFraction(NSString *key, NSInteger defaultPercent) {
     return MIN(100, MAX(0, percent)) / 100.0;
 }
 
-BOOL DKAudioSamplingWanted(void) {
-    return DKPrefBool(DKKeyDebugInspectorEnabled) || DKPrefInteger(DKKeyAudioVizPosition) != 0;
-}
-
 #pragma mark - 控制器查找
 
 UIViewController *DKPlayInteractionControllerForView(UIView *view) {

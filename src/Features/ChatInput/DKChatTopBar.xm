@@ -16,8 +16,10 @@
 #import <objc/runtime.h>
 
 static NSHashTable *gDKChatNaviComponents;
+static NSHashTable *gDKChatAvatarComponents;
 static Class gDKChatTitleViewClass;
 static char kDKChatMenuViewKey;
+static char kDKChatAvatarNotchKey;
 static char kDKChatCloseViewKey;
 const CGFloat kDKChatTopGap = 8.0;
 static char kDKChatTopLayoutKey;
@@ -278,6 +280,30 @@ BOOL DKChatTopOnlineDotAway(UIView *dot) {
         if (layout) return layout.onlineDot == dot;
     }
     return NO;
+}
+
+// 原生缺口只为头像上的圆点留外圈：圆点被移出头像期间撤掉缺口，回到头像后按原生规则（圆点显示才挂）挂回。
+static void DKChatAvatarNotchApply(AWEIMMessageListNaviBarTitleAvatarComponent *component) {
+    UIView *dot = component.onlineDotView;
+    BOOL away = DKChatTopOnlineDotAway(dot);
+    if (!away && !objc_getAssociatedObject(component, &kDKChatAvatarNotchKey)) return;
+    objc_setAssociatedObject(component, &kDKChatAvatarNotchKey, away ? @YES : nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    CALayer *layer = component.contentView.layer;
+    CALayer *mask = !away && dot && !dot.hidden ? component.notchLayer : nil;
+    if (layer.mask != mask) layer.mask = mask;
+}
+
+void DKChatTopAvatarNotchSync(UIView *dot) {
+    if (!dot) return;
+    for (AWEIMMessageListNaviBarTitleAvatarComponent *component in gDKChatAvatarComponents.allObjects) {
+        if (component.onlineDotView == dot) DKChatAvatarNotchApply(component);
+    }
+}
+
+static void DKChatAvatarTrack(AWEIMMessageListNaviBarTitleAvatarComponent *component) {
+    if (!DKChatInputController(component)) return;
+    [gDKChatAvatarComponents addObject:component];
+    DKChatAvatarNotchApply(component);
 }
 
 static DKChatTopPlace DKChatTopPlaceOfKey(NSString *key) {
@@ -613,7 +639,6 @@ static void DKChatTopSyncAncestorBar(UIView *view) {
 
 void DKChatTopBarRefresh(void) {
     if (!NSThread.isMainThread) { dispatch_async(dispatch_get_main_queue(), ^{ DKChatTopBarRefresh(); }); return; }
-    DKChatTopCleanRefresh();
     for (AWEIMMessageListNaviBarComponent *component in gDKChatNaviComponents.allObjects) {
         if (!DKChatInputController(component)) continue;
         UIViewController *host = component.context.hostViewController;
@@ -711,6 +736,14 @@ static void DKChatStreakTipsBegin(AWEIMStreakFlameView *flame) {
 %hook AWEIMNavigationUnreadView
 - (void)p_updateUI { %orig; DKChatTopSyncAncestorBar(self); }
 %end
+%hook AWEIMMessageListNaviBarTitleAvatarComponent
+- (void)p_updateDots { %orig; DKChatAvatarTrack(self); }
+- (UIView *)naviBarTitleCustomView {
+    UIView *view = %orig;
+    DKChatAvatarTrack(self);
+    return view;
+}
+%end
 // 火花提示动画与在线文字变化只重排标题栈，不一定经过导航布局。
 %hook AWEIMMessageListNaviBarTitleView
 - (void)layoutSubviews { %orig; DKChatTopSyncAncestorBar(self); }
@@ -775,6 +808,7 @@ static void DKChatStreakTipsBegin(AWEIMStreakFlameView *flame) {
 
 %ctor {
     gDKChatNaviComponents = [NSHashTable weakObjectsHashTable];
+    gDKChatAvatarComponents = [NSHashTable weakObjectsHashTable];
     gDKChatTitleViewClass = NSClassFromString(@"AWEIMMessageListNaviBarTitleView");
     DKSettingsRegister(DKKeyChatTopBlur, ^AWESettingItemModel *{
         AWESettingItemModel *item = DKMakeSwitch(DKKeyChatTopBlur, @"顶部渐变模糊",

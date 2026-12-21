@@ -4,7 +4,6 @@
 #import <CommonCrypto/CommonDigest.h>
 #import <ImageIO/ImageIO.h>
 #import "DKSVGImage.h"
-#import "DKKeys.h"
 
 NSString *const DKBackupErrorDomain = @"DYKiller.Backup";
 const unsigned long long DKBackupMaxFileBytes = 16ULL * 1024 * 1024;
@@ -241,17 +240,7 @@ DKBackupDocument *DKBackupDecode(NSData *data, NSError **error) {
     document.source = source;
     id createdAt = root[@"createdAt"];
     if ([createdAt isKindOfClass:NSString.class]) document.createdAt = [DKDateFormatter() dateFromString:createdAt];
-    NSMutableDictionary *migrated = [settings mutableCopy];
-    NSDictionary *masterModes = @{ DKKeyPlaybackRemoveAllAnchors: DKKeyPlaybackAllAnchorsMode,
-                                  DKKeyPlaybackRemoveAllBottomBars: DKKeyPlaybackAllBottomBarsMode };
-    for (NSString *oldKey in masterModes) {
-        id old = settings[oldKey];
-        if (![old isKindOfClass:NSNumber.class] || ([old integerValue] != 0 && [old integerValue] != 1)) continue;
-        NSString *newKey = masterModes[oldKey];
-        if (!migrated[newKey]) migrated[newKey] = [old boolValue] ? @2 : @0;
-        [migrated removeObjectForKey:oldKey];
-    }
-    document.settings = migrated;
+    document.settings = settings;
     document.sets = sets;
 
     NSMutableDictionary *files = [NSMutableDictionary dictionary];

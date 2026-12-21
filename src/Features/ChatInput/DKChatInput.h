@@ -36,9 +36,6 @@ NSArray *DKChatInputLayouts(void);
 /// 设置变化后的立即刷新（主线程）：输入行重排，消息列表、浮动层、表情页签与小火人重新同步。
 void DKChatInputRefresh(void);
 
-/// 表情提示条的即时刷新（设置变化时调用）。
-void DKChatInputCleanRefresh(void);
-
 /// 单一同步入口：输入行几何 → 原生背景模糊层 → 输入行与面板玻璃。
 void DKChatInputSync(id layout);
 
