@@ -148,6 +148,8 @@ static NSString *const DKKeyAvatarRingDisplay     = @"DYKillerAvatarRingDisplay"
 static NSString *const DKKeyFollowButtonDisplay   = @"DYKillerFollowButtonDisplayMode";
 // 互动区域上移：0–100 pt，默认 0（抖音原位）；头像、互动按钮、音乐整体上移。
 static NSString *const DKKeyInteractionOffset     = @"DYKillerInteractionOffset";
+// 播放页点赞、评论、收藏、转发数改用 k / m / b，关闭后恢复抖音默认的万、亿。
+static NSString *const DKKeyInteractionCountKM    = @"DYKillerInteractionCountKM";
 
 #pragma mark - 功能组：昵称文案
 

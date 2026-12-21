@@ -154,6 +154,7 @@ static NSArray<DKSettingsSection *> *DKBuildMain(void) {
     DKSettingsPage *enhance = DKPage(@"功能增强", @"ic_squaresplit_outlined_20", @[
         DKSection(@"视频", @[
             DKRow(DKKeyVideoFullscreen, @"ic_fullscreen_outlined_16"),
+            DKRow(DKKeyInteractionCountKM, @"ic_text_outlined_20"),
             DKPage(@"发布时间与地区", @"ic_clock_outlined_20", @[
                 DKSection(@"显示内容", @[
                     DKRow(DKKeyPublishTimeEnabled, @"ic_clock_outlined_20"),

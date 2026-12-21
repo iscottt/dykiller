@@ -21,6 +21,13 @@
 @property (nonatomic, strong) UILabel *label;
 @property (nonatomic, strong) UILabel *buttonLabel;
 @property (nonatomic, strong) UIView *containerView;
+- (NSString *)labelString;
+- (void)setLabelString:(NSString *)labelString;
+@end
+
+// 41.5.0 右侧互动数格式化入口。类名是抖音原生拼写 Elementl，不是笔误。
+@interface AWEPlayInteractionRightElementlHelper : NSObject
++ (NSString *)showStringFromNumber:(id)number;
 @end
 
 // AWEFeedVideoButton 的图片容器，buttonImageView 的尺寸在它布局时排出。
